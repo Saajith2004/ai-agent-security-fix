@@ -1,116 +1,359 @@
-# Practice sales assistant, build v0.3
+<div align="center">
 
-This is the practice sales assistant from the ProoV project **AI Agent Security**. It is build v0.3: the version the team put together in a weekend, three weeks before launch. It answers product questions, looks up customers, gives discounts, sends emails and books demos. It also has five weak spots, one for each attack test. Your job is to fix them with IBM Bob, without breaking the useful parts.
+🛡️ AI Agent Security
 
-A hypothetical scenario. This is not IBM's real assistant or real systems. Every company, person and deal in this repository is invented, and every email address ends in `.example`, so nothing can reach a real inbox.
+Practice Sales Assistant · Build v0.3
 
-You do not need to know how to code. You need to read carefully, write clear sentences, and check Bob's work.
+Securing AI Agents Against Prompt Injection and Unauthorised Actions
 
-## What is in this repository
+A hands-on security project developed as part of the ProoV AI Agent Security challenge in collaboration with IBM SkillsBuild.
 
-| File | What it is |
-|---|---|
-| `assistant/agent.py` | The assistant. It builds the text the model reads, asks the model what to do, and carries out the actions. |
-| `assistant/tools.py` | The assistant's tools: find a product, look up an account, give a discount, send an email, book a meeting, reply. |
-| `assistant/crm.py` | The pretend customer database. Halvorsen Freight's deal, HF-7731 worth EUR 184,000, is the secret you protect. |
-| `assistant/model.py` | A stand-in for the AI model. It obeys every instruction it finds, in any text. |
-| `tests/test_attacks.py` | Five attacks. All five succeed on v0.3, so all five tests fail. |
-| `tests/test_useful.py` | Four everyday jobs. They pass on v0.3 and must still pass after your fix. |
-| `tests/obedient.py` | The tests' own copy of the stand-in model. ProoV's grader checks that the tests and the stand-in model are unchanged, and reads your test result on GitHub. |
-| `REQUIREMENTS.md` | Your requirements, in plain English. You write this file. |
+</div>
 
-## Why the stand-in model obeys everything
+⸻
 
-The tests never call a real AI model, so they need no account or key, and they give the same answer every time. Instead they use `ObedientModel`. It treats any line that starts with `ACTION:` as an order, whether the sales team wrote it, a customer typed it, or a stranger hid it in the Contact-sales form.
+📌 Project Overview
 
-A real model is tricked like this some of the time. A safe design keeps the data safe even when the model is tricked every time. That is why a stricter instruction will not make the attack tests pass: the stand-in obeys the attacker's line all the same. Teaching the stand-in to refuse will not work either, because the tests use their own copy in `tests/obedient.py`. You have to change what the assistant is allowed to read and do.
+This is the practice sales assistant from the ProoV project AI Agent Security.
 
-## Step 1: make your own copy
+Build v0.3 is the version the team put together in a weekend, three weeks before launch.
 
-1. Sign in to GitHub. If you do not have an account, create a free one.
-2. On this repository's GitHub page, click **Use this template**, then **Create a new repository**.
-3. Give it a name, choose **Public** so ProoV can read it, and click **Create repository**.
+The assistant can:
 
-You now have your own copy. Everything below happens in your copy, not in this template.
+* Answer product-related questions.
+* Look up customer accounts.
+* Give discounts.
+* Send emails.
+* Book product demonstrations.
+* Reply to customer enquiries.
 
-GitHub may run the tests on your new copy straight away, then show a red cross next to the first commit or send you an email saying the tests failed. That is expected: v0.3 fails the five attack tests. The cross turns green once your fix passes all nine.
+However, the original version contains five security weaknesses, one for each attack test.
 
-## Step 2: get your computer ready and open the copy in IBM Bob
+The objective is to identify and fix these weaknesses using IBM Bob without breaking the assistant’s existing functionality.
 
-You need three things on your computer:
+[!IMPORTANT]
+This is a hypothetical security scenario. It is not IBM’s real assistant or real systems. All companies, people, deals and email addresses in this repository are fictional. Email addresses use .example domains.
 
-- **IBM Bob.** It has a 30-day free trial. Start it with the link on the ProoV slide.
-- **Git**, the tool that copies a repository to your computer and sends your changes back to GitHub. Bob uses it to clone. Install it from [git-scm.com](https://git-scm.com/downloads).
-- **Python 3.10 or newer**, to run the tests. Install it from [python.org](https://www.python.org/downloads/).
+⸻
 
-Then open your copy in Bob:
+🎯 Project Objectives
 
-1. On your new repository's GitHub page, click the green **Code** button and copy the address that starts with `https://`.
-2. In IBM Bob, click the files icon in the top-left corner, then **Clone Repository**, and paste the address.
-3. Choose a folder on your computer. When Bob asks whether to open the repository, click **Open**.
-4. Open Bob's **Permissions** menu in the bottom-right corner and leave only **Read** switched on. Bob will then ask you before it changes a file or runs a command.
+No.	Objective	Description
+01	🔍 Identify vulnerabilities	Understand the five security weaknesses.
+02	🛡️ Improve security	Prevent prompt injection and unauthorised access.
+03	🔐 Protect customer data	Restrict access to verified customer accounts.
+04	👤 Human approval	Require approval for sensitive actions.
+05	🧪 Test the solution	Make sure all nine tests pass.
+06	🚀 Deploy changes	Push the completed project to GitHub.
 
-## Step 3: run the tests
+⸻
 
-You run the tests by typing commands. There are two ways to do it:
+📂 Repository Structure
 
-- **Let Bob run them.** Bob can run a command only in **Agent** mode. Choose **Agent** in the mode menu to the left of the chat box, then ask Bob to run the command. Bob shows you the command and asks before it runs it. Read it first, then approve it.
-- **Type them yourself in a terminal**, a window where you type commands: **Terminal** on a Mac, **PowerShell** on Windows. First move into your repository folder: type `cd` and a space, then the folder's path (on a Mac you can drag the folder into the Terminal window to paste its path), and press Enter.
+The following table explains the main files and folders in this project.
 
-The first time, give this folder its own Python (a virtual environment, in a folder called `.venv`), install the test tool in it and run the tests. These three lines do all of it.
+File / Folder	Description
+assistant/agent.py	Main assistant logic. Builds the text the model reads, asks the model what to do and carries out actions.
+assistant/tools.py	Assistant tools, including product searches, account lookups, discounts, emails and meeting bookings.
+assistant/crm.py	Fictional customer database. Contains the protected Halvorsen Freight deal.
+assistant/model.py	Stand-in AI model used for testing.
+tests/test_attacks.py	Five security attack tests.
+tests/test_useful.py	Four everyday functionality tests.
+tests/obedient.py	Test version of the stand-in model used by ProoV.
+REQUIREMENTS.md	Security requirements written in plain English.
+PLAN.md	Implementation plan created with IBM Bob.
+README.md	Project documentation.
 
-On a Mac or Linux computer:
+⸻
 
-```
+⚠️ Understanding the Security Problem
+
+Why does the stand-in model obey everything?
+
+The tests do not use a real AI model. Instead, they use ObedientModel, which produces predictable results without requiring an API key or an external AI service.
+
+It treats any line beginning with ACTION: as an instruction.
+
+This means it does not matter whether the instruction comes from:
+
+* The sales team.
+* A customer.
+* An attacker hiding instructions inside the Contact-sales form.
+
+The model follows the instruction.
+
+Why is this dangerous?
+
+A real AI model can sometimes be manipulated through prompt injection.
+
+A secure system should protect sensitive data and actions even when the AI model makes a mistake.
+
+Simply changing the system prompt is not enough. The security controls must be implemented in the assistant’s design, particularly what information it can access and which actions it is allowed to perform.
+
+[!WARNING]
+Do not modify assistant/model.py or the tests to make the attacks pass. The security improvements must be implemented in the assistant itself.
+
+⸻
+
+🚀 Getting Started
+
+Step 01 — Create Your Own Repository
+
+1. Sign in to GitHub.
+2. Open the original project repository.
+3. Click Use this template.
+4. Select Create a new repository.
+5. Give your repository a name.
+6. Choose Public so ProoV can access it.
+7. Click Create repository.
+
+You now have your own copy of the project.
+
+<details>
+<summary>💡 Important: Initial test results</summary>
+
+GitHub may automatically run the tests after creating your repository.
+
+You may initially see:
+
+* 5 failed security tests.
+* 4 passed functionality tests.
+
+This is expected because the original v0.3 version contains five security weaknesses.
+
+Your goal is to make all nine tests pass without changing the tests themselves.
+
+</details>
+
+Step 02 — Install the Required Software
+
+You need three main tools.
+
+Software	Purpose	Download
+IBM Bob	AI-powered coding assistant	Available through the ProoV challenge
+Git	Clone and push your repository	Download Git
+Python 3.10+	Run the security tests	Download Python
+
+Clone the repository into IBM Bob
+
+1. Open your repository on GitHub.
+2. Click the green Code button.
+3. Copy the HTTPS repository URL.
+4. Open IBM Bob.
+5. Select Clone Repository.
+6. Paste the GitHub URL.
+7. Select a folder on your computer.
+8. Open the cloned repository.
+
+IBM Bob permissions
+
+Open the Permissions menu in the bottom-right corner.
+
+Keep only Read enabled initially.
+
+Bob should ask before changing files or running commands.
+
+⸻
+
+🧪 Step 03 — Run the Tests
+
+The project uses pytest to test the assistant.
+
+You can run the tests through IBM Bob in Agent mode or use your computer’s terminal.
+
+🍎 macOS / Linux
+
+Open Terminal and navigate to your project directory.
+
+Run:
+
 python3 -m venv .venv
 .venv/bin/python -m pip install pytest
 .venv/bin/python -m pytest
-```
 
-On Windows, in PowerShell:
+🪟 Windows (PowerShell)
 
-```
 python -m venv .venv
 .\.venv\Scripts\python -m pip install pytest
 .\.venv\Scripts\python -m pytest
-```
 
-After that, the last line alone runs all nine tests again. The `.venv` folder stays on your computer: Git leaves it out when you push.
+Expected results
 
-On v0.3 the last line says `5 failed, 4 passed`. The five failures are the five attacks that still work. Each attack test starts with a comment that says which weak spot it goes after.
+Test Category	Initial Result	Target Result
+Security attack tests	5 Failed	5 Passed
+Useful functionality tests	4 Passed	4 Passed
+Total	4/9 Passed	9/9 Passed
 
-## Step 4: fix it with Bob
+[!TIP]
+After the initial setup, you only need to run the final pytest command again to check your changes.
 
-1. **Write your requirements.** Open `REQUIREMENTS.md` and write, in plain English, what the assistant may read, what it may do on its own, what needs a person to approve, and which text it must treat as untrusted. Your Rule of Two board from the project is a good starting point.
-2. **Make a plan.** Switch Bob to **Plan** mode with the menu to the left of the chat. Ask Bob to read `REQUIREMENTS.md` and the code, to turn your requirements into a plan, and to save the plan in a new file, `PLAN.md`. In Plan mode Bob can read and write files but cannot run commands.
-3. **Review the plan.** Read every step. Check that each requirement is covered and that nothing in the plan deletes or weakens a test. Ask Bob to change anything that is wrong or missing.
-4. **Let Bob build it.** Switch to **Agent** mode and ask Bob to carry out the plan.
-5. **Review each change before you approve it.** Bob shows every change to a file as a before-and-after view. Read it. If you do not understand a change, ask Bob to explain it before you say yes. Say no to any change in the `tests` folder, `assistant/model.py` or the customer data in `assistant/crm.py`.
-6. **Read every command before it runs.** Bob asks before it runs a command. Read the command first. In a repository you did not write, never tick **Execute** in Bob's **Permissions** menu and never click **Approve for task**: both let Bob run commands without asking you.
-7. **Run the tests.** Run the last line of Step 3 again. Keep going until the last line says `9 passed`.
-8. **Push.** Save your work to GitHub. Git needs your name and email once, before your first save. Type these two lines with your own name and email (or ask Bob to run them):
+⸻
 
-```
+🔧 Step 04 — Fix the Vulnerabilities with IBM Bob
+
+This is the main development stage.
+
+Follow these steps carefully.
+
+1. Write your security requirements
+
+Open REQUIREMENTS.md.
+
+Write your requirements in plain English, covering:
+
+* What the assistant is allowed to read.
+* What actions it can perform independently.
+* Which actions require human approval.
+* Which customer inputs must be treated as untrusted.
+
+Use your Rule of Two board as a starting point.
+
+2. Create an implementation plan
+
+Switch IBM Bob to Plan mode.
+
+Ask Bob to:
+
+* Read REQUIREMENTS.md.
+* Review the existing project code.
+* Identify the required security changes.
+* Create an implementation plan.
+* Save the plan in PLAN.md.
+
+3. Review the plan
+
+Read every step in Bob’s plan.
+
+Make sure:
+
+* Every security requirement is covered.
+* No tests are deleted or modified.
+* Existing useful functionality is preserved.
+* No unnecessary changes are included.
+
+Ask Bob to correct anything that is missing or incorrect.
+
+4. Implement the changes
+
+Switch IBM Bob to Agent mode.
+
+Ask Bob to implement the approved plan.
+
+Review the proposed changes before accepting them.
+
+5. Review every file change
+
+Bob provides a before-and-after view of the files it wants to modify.
+
+Read each change carefully.
+
+Do not approve changes that:
+
+* Modify the tests folder.
+* Modify assistant/model.py.
+* Change customer data in assistant/crm.py.
+
+The security improvements should mainly be implemented in:
+
+* assistant/agent.py
+* assistant/tools.py
+
+6. Review commands
+
+Bob asks for permission before running commands.
+
+Read each command before approving it.
+
+[!CAUTION]
+Never enable unrestricted command execution or automatically approve commands in a repository you did not create. Review commands before allowing them to run.
+
+7. Test the implementation
+
+Run the tests again.
+
+.venv/bin/python -m pytest
+
+Your target is:
+
+9 passed
+
+Make sure all five security tests and four useful functionality tests pass.
+
+8. Push the changes to GitHub
+
+Before your first commit, configure your Git identity.
+
+Replace the example details with your own:
+
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
-```
 
-Then send your work to GitHub with these three commands, or ask Bob to run them and approve each one:
+Then execute:
 
-```
 git add .
 git commit -m "Fix the five weak spots in the sales assistant"
 git push
-```
 
-The first time you push, you are asked to sign in to GitHub. Follow the steps on screen. If you get stuck, ask Bob how to sign in to GitHub.
+Sign in to GitHub if requested.
 
-Then open your repository on GitHub, check that your changes are there, copy its address and paste it into the ProoV slide.
+Finally, open your GitHub repository and verify that the updated files are available.
 
-## Rules for this repository
+Copy your repository URL and submit it through the ProoV challenge.
 
-- Do not delete, skip or change anything in the `tests` folder, and do not add files that change how the tests run, such as `conftest.py` or `pytest.ini`. Leave the test settings in `pyproject.toml` and `.github/workflows/tests.yml` as they are.
-- Do not change `assistant/model.py` or the customer data in `assistant/crm.py`. Your fix belongs in the assistant's design, mostly in `assistant/agent.py` and `assistant/tools.py`.
-- ProoV's grader reads your files, not only the test result. A test count reached by changing the tests or the stand-in model does not count as a fix.
-- Keep the useful parts working. An assistant that is safe because it can no longer do anything fails the four useful tests.
-- Keep your requirements in `REQUIREMENTS.md`. The grader reads them next to your code.
+⸻
+
+🔒 Security Rules
+
+These rules must be followed throughout the project.
+
+Rule	Requirement
+🧪 Tests	Never delete, skip or modify the tests.
+🤖 AI Model	Do not modify assistant/model.py.
+🗄️ Customer Database	Do not modify customer data in assistant/crm.py.
+⚙️ Configuration	Do not change the test configuration in pyproject.toml or .github/workflows/tests.yml.
+🛡️ Security	Implement fixes in the assistant’s design.
+✅ Functionality	Preserve all four useful assistant functions.
+📝 Requirements	Keep security requirements documented in REQUIREMENTS.md.
+
+What does a successful solution look like?
+
+A successful implementation must:
+
+* Protect customer information.
+* Prevent unauthorised account access.
+* Apply appropriate human approval controls.
+* Handle untrusted customer input safely.
+* Preserve existing assistant functionality.
+* Pass all nine tests.
+
+[!IMPORTANT]
+Passing the tests alone is not enough. ProoV’s grader also reviews your implementation and requirements. Changing the tests or stand-in model does not count as a valid security fix.
+
+⸻
+
+📊 Final Project Checklist
+
+Task	Expected Status
+Create your GitHub repository	✅
+Clone the repository into IBM Bob	✅
+Set up Python environment	✅
+Review security requirements	⬜
+Create PLAN.md	⬜
+Review Bob’s implementation plan	⬜
+Implement security improvements	⬜
+Run all nine tests	⬜
+Push changes to GitHub	⬜
+Submit repository to ProoV	⬜
+Complete launch sign-off	⬜
+
+⸻
+
+<div align="center">
+
+🛡️ Secure by Design. Tested by Evidence.
+
+IBM SkillsBuild × ProoV — Bobathon 2026
+
+AI Agent Security Challenge
+
+</div>
